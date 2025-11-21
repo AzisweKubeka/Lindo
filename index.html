@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lindo ❤️</title>
+
+<!-- Google Fonts -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Pacifico&family=Roboto+Slab:wght@700&family=Orbitron:wght@600&family=Permanent+Marker&family=Sacramento&family=Press+Start+2P&family=Playfair+Display:wght@700&family=Lobster&family=Amatic+SC:wght@700&display=swap">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        animation: bgMove 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes bgMove {
+        0% { background: linear-gradient(135deg, #ffafbd, #ffc3a0); }
+        50% { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+        100% { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+    }
+
+    #text {
+        font-size: 70px;
+        color: white;
+        text-shadow: 0 0 25px rgba(255,255,255,0.9);
+        animation: pop 0.7s infinite alternate ease-in-out;
+        transition: 0.4s;
+    }
+
+    @keyframes pop {
+        from { transform: scale(1); }
+        to { transform: scale(1.15); }
+    }
+</style>
+</head>
+
+<body>
+
+<h1 id="text">Lindo ❤️</h1>
+
+<script>
+const fonts = [
+    "Poppins",
+    "Pacifico",
+    "Roboto Slab",
+    "Orbitron",
+    "Permanent Marker",
+    "Sacramento",
+    "Press Start 2P",
+    "Playfair Display",
+    "Lobster",
+    "Amatic SC"
+];
+
+let i = 0;
+setInterval(() => {
+    let text = document.getElementById("text");
+    
+    // Random pastel color
+    text.style.color = `hsl(${Math.random()*360}, 90%, 85%)`;
+
+    // Change font
+    text.style.fontFamily = fonts[i];
+
+    // Rotate & scale effects
+    text.style.transform = `scale(1.25) rotate(${(Math.random()*20)-10}deg)`;
+
+    i = (i + 1) % fonts.length;
+}, 1000);
+</script>
+
+</body>
+</html>
